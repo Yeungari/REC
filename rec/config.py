@@ -30,7 +30,7 @@ class ModelConfig:
 
 @dataclass
 class TrainConfig:
-    """Training and checkpoint-selection configuration (Section 4.6)."""
+    """Training and checkpoint-selection configuration."""
 
     lr: float = 2e-5
     lambda_d: float = 0.30

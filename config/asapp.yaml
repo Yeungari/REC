@@ -1,5 +1,5 @@
 # REC configuration for cross-prompt automated essay scoring (ASAP / ASAP++).
-# Aligned with the frozen manuscript protocol (Sections 4.2, 4.3, and 4.6).
+# Default training and evaluation configuration.
 model:
   arch: full_rec                 # full_rec | rubric_pooled | roberta_mt
   encoder_name: roberta-base

@@ -1,4 +1,4 @@
-"""Scoring, evidence-ranking, D/S/U revision-response, and statistical metrics (Section 4.7)."""
+"""Scoring, evidence-ranking, D/S/U revision-response, and statistical metrics."""
 from __future__ import annotations
 
 import math
@@ -285,7 +285,7 @@ def paired_label_swap_p(
     n_draws: int = 20000,
     seed: int = 42,
 ) -> float:
-    """Two-sided paired label-swap (sign-flip) permutation p-value (Section 4.7)."""
+    """Two-sided paired label-swap (sign-flip) permutation p-value."""
     a = np.asarray(vals_a, dtype=float)
     b = np.asarray(vals_b, dtype=float)
     diffs = a - b

@@ -1,4 +1,4 @@
-"""Training objectives and D/S/U selective revision consistency losses (Section 4.3).
+"""Training objectives and D/S/U selective revision consistency losses.
 
 Supports five consistency modes:
 

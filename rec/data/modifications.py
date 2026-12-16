@@ -1,6 +1,6 @@
 """Controlled edit families and D/S/U edit-rubric mappings for REC.
 
-Four controlled edit families are defined (Section 4.3):
+Four controlled edit families are defined:
 
 * ``language_form``       -> D: CON (P1,P2,P7,P8) or LNG (P3-P6);
                              U (when coupled): SF (P1,P2,P8) or ORG (P7)

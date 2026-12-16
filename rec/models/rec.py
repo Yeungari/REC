@@ -1,6 +1,6 @@
 """The four-branch Rubric-Guided Evidence Consistency (REC) model and baselines.
 
-Implements Section 4.2 of the manuscript:
+Core architecture:
 
 1. Prompt & source context encoding:
    ``s_p = sum_r alpha_{pr} u_{pr}`` (attention over all source windows for

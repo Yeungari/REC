@@ -1,4 +1,4 @@
-"""Training, unified QWK checkpoint selection, and evaluation for REC (Section 4.6)."""
+"""Training, unified QWK checkpoint selection, and evaluation for REC."""
 from __future__ import annotations
 
 import copy

@@ -86,7 +86,7 @@ class _DummyEncoder(nn.Module):
         return SimpleNamespace(last_hidden_state=x)
 
 
-def test_config_matches_frozen_protocol():
+def test_config_matches_default_protocol():
     cfg = Config.from_yaml("config/asapp.yaml")
     assert cfg.train.lr == 2e-5
     assert cfg.train.lambda_d == 0.30
@@ -281,7 +281,7 @@ def test_evidence_and_revision_metrics():
     assert diff == 0.0 and lo == 0.0 and hi == 0.0
     mean_t, t_lo, t_hi = paired_t_ci([0.02] * 8)
     assert abs(mean_t - 0.02) < 1e-6 and t_lo <= mean_t <= t_hi
-    # Frozen manuscript DID check: (0.670 - 0.573) - (0.631 - 0.552) = +0.018
+    # DID sanity check: (0.670 - 0.573) - (0.631 - 0.552) = +0.018
     assert abs(difference_in_differences(0.670, 0.573, 0.631, 0.552) - 0.018) < 1e-6
 
 
@@ -291,7 +291,7 @@ def test_splits_and_unified_qwk_selection():
     assert len(tr) == 18 and len(val) == 2
     assert set(e.essay_id for e in tr).isdisjoint(e.essay_id for e in val)
 
-    # Tie-break prefers earlier epoch (epoch 0 over epoch 2 at equal QWK 0.610)
+    # Tie-break prefers earlier epoch (epoch 0 over epoch 2 at equal QWK)
     history = [
         (0, 0.610, {"ep": 0}),
         (1, 0.595, {"ep": 1}),
@@ -305,7 +305,7 @@ def test_splits_and_unified_qwk_selection():
 
 if __name__ == "__main__":
     for fn in (
-        test_config_matches_frozen_protocol,
+        test_config_matches_default_protocol,
         test_sparsemax,
         test_dsu_mapping_and_two_stage_coupling,
         test_tokenization_padding_source_and_transitions,

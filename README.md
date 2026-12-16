@@ -50,7 +50,7 @@ scripts/
   statistical_analysis.py   paired prompt-level t-CI (df=7), bootstrap CI, exact sign-flip & Holm adjustment
   evidence_eval.py          24 trait–granularity AP+ / nDCG evaluation, gate weights, 10k bootstrap & Holm
   behavior_eval.py          continuous & discrete D/S/U revision-response evaluation + paired Bootstrap CI
-config/asapp.yaml           default configuration matching the frozen manuscript protocol
+config/asapp.yaml           default configuration for training and evaluation
 tests/test_core.py          offline unit test suite (no HuggingFace download required)
 ```
 
