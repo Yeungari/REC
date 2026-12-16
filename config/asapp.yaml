@@ -1,0 +1,47 @@
+# REC configuration for cross-prompt automated essay scoring (ASAP / ASAP++).
+# Aligned with the frozen manuscript protocol (Sections 4.2, 4.3, and 4.6).
+model:
+  arch: full_rec                 # full_rec | rubric_pooled | roberta_mt
+  encoder_name: roberta-base
+  max_prompt_len: 128
+  max_rubric_len: 192
+  window_len: 256                # overlapping window size
+  window_stride: 192             # overlapping window stride
+  max_windows: null              # null retains all overlapping windows
+  max_sentences: 128
+  max_paragraphs: 32
+  evidence_dim: 256
+  use_paragraph: true
+  use_transition: true
+  use_document: true
+  irrelevant_rubric: false
+  dropout: 0.20
+
+train:
+  lr: 2e-5
+  lambda_d: 0.30
+  lambda_s: 0.10
+  consistency_mode: full_rec     # full_rec | none | d_only | s_weight_matched | u_all_s
+  weight_decay: 0.0
+  batch_size: 32                 # effective batch size (original essays)
+  max_epochs: 10
+  early_stop_patience: 2
+  smooth_l1_beta: 1.0
+  checkpoint_selection: qwk      # unified single checkpoint by source-val Prompt-macro QWK
+  grad_clip: 1.0
+  use_amp: true
+  grad_accum_steps: 1
+  log_every: 50
+
+data:
+  dataset: asapp
+  data_dir: data/asapp_plus
+  train_ratio: 0.9               # 90% train / 10% validation by original essay ID
+  seed: 12
+  revision_pairs_path: null
+  evidence_annotations_path: null
+
+seeds: [12, 22, 32, 42, 52]
+seed: 12
+output_dir: output
+device: auto

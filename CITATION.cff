@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use REC in academic work, please cite the associated manuscript."
+title: "REC: Rubric-Guided Evidence Consistency for Cross-Prompt Automated Essay Scoring"
+version: 1.0.0
+authors:
+  - family-names: Sun
+    given-names: Shi
+  - family-names: Yuan
+    given-names: Zhimin
+license: MIT
+repository-code: "https://github.com/fadilkusuma300-creator/REC"
